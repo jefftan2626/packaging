@@ -1,0 +1,18 @@
+# Staging Docker Compose
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: packaging-automation-staging
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=staging
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_KEY=${SUPABASE_KEY}
+    env_file:
+      - ../../.env.staging
+    restart: unless-stopped
